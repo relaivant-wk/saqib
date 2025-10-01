@@ -1,0 +1,41 @@
+{
+  "kind": "calendar#event",
+  "etag": "\"3424123456789000\"",
+  "id": "eventId123",
+  "status": "confirmed",
+  "summary": "Team Meeting",
+  "description": "Weekly team sync-up.",
+  "start": {
+    "dateTime": "2025-09-30T21:15:00+00:00",
+    "timeZone": "UTC"
+  },
+  "end": {
+    "dateTime": "2025-09-30T23:20:00+00:00",
+    "timeZone": "UTC"
+  },
+  "attendees": [
+    {
+      "email": "attendee1@example.com",
+      "displayName": "Attendee One",
+      "responseStatus": "accepted"
+    },
+    {
+      "email": "attendee2@example.com",
+      "displayName": "Attendee Two",
+      "responseStatus": "tentative"
+    },
+    {
+      "email": "attendee3@example.com",
+      "displayName": "Attendee Three",
+      "responseStatus": "declined"
+    },
+    {
+      "email": "attendee4@example.com",
+      "displayName": "Attendee Four",
+      "responseStatus": "needsAction"
+    }
+  ],
+  "reminders": {
+    "useDefault": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "demo_configuration": {
+    "call_scenario": "Discovery",
+    "include_in_meeting": true,
+    "include_post_meeting": true,
+    "include_pre_meeting": true,
+    "known_information": [],
+    "meeting_start_minutes": 1,
+    "our_company_domain": "https://knime.com",
+    "speaker_a_name": "Alice",
+    "speaker_b_name": "Bob",
+    "website_url": "https://nvidia.com"
+  },
+  "saved_at": "2025-10-01T20:55:00.000000+00:00"
+}

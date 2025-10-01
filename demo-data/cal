@@ -1,0 +1,26 @@
+[
+  {
+    "id": "meeting-001",
+    "summary": "Product Demo - Acme Corp",
+    "start": {
+      "dateTime": "2025-10-01T14:00:00+00:00",
+      "timeZone": "UTC"
+    },
+    "end": {
+      "dateTime": "2025-10-01T15:00:00+00:00", 
+      "timeZone": "UTC"
+    },
+    "attendees": [
+      {
+        "email": "john.smith@acmecorp.com",
+        "displayName": "John Smith"
+      },
+      {
+        "email": "sarah.johnson@acmecorp.com",
+        "displayName": "Sarah Johnson"
+      }
+    ],
+    "location": "Zoom Meeting",
+    "description": "Product demonstration and Q&A session with key stakeholders from Acme Corp"
+  }
+]

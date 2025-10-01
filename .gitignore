@@ -22,3 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# AI Models (large binary files - download separately)
+models/
+*.bin
+
+# Temporary audio files
+temp_audio/
+src-tauri/temp_audio/
+
+# Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/

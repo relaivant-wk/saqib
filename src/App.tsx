@@ -28,6 +28,13 @@ export const App: React.FC = () => {
         const info = await TauriService.getDemoState();
         setStateInfo(info);
         setCurrentState(info.current_state);
+        
+        // Preload Whisper model in background for fast meeting start
+        console.log('🚀 Starting Whisper model preload...');
+        TauriService.preloadWhisperModel()
+          .then(() => console.log('✅ Whisper model preloaded successfully'))
+          .catch((error: any) => console.warn('⚠️ Failed to preload Whisper model:', error));
+          
       } catch (error) {
         console.error('Failed to load demo state:', error);
       } finally {

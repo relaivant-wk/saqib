@@ -192,4 +192,8 @@ export class TauriService {
   static async clearTranscript(): Promise<string> {
     return invoke('clear_transcript');
   }
+
+  static async preloadWhisperModel(): Promise<string> {
+    return invoke('preload_whisper_model_command');
+  }
 }

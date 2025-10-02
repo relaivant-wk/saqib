@@ -1,8 +1,5 @@
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-#[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
-}
+
+
 
 // Import modules
 mod ai;
@@ -24,7 +21,6 @@ pub fn run() {
         .manage(ManagedAppState::new(AppState::new()))
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
-            greet,
             configure_demo,
             start_demo,
             get_demo_configuration,
@@ -68,8 +64,8 @@ pub fn run() {
             stop_audio_recording,
             get_transcript,
             clear_transcript,
-            test_model_loading,
-            list_audio_devices
+            list_audio_devices,
+            preload_whisper_model_command
         ])
         .setup(|app| {
             // Initialize audio capture system

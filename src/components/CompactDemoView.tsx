@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { TauriService } from '../services/tauriService';
 import { listen } from '@tauri-apps/api/event';
+import { PostMeetingSummaryView } from './PostMeetingSummaryView';
 
 interface CompactDemoViewProps {}
 
@@ -139,6 +140,11 @@ export const CompactDemoView: React.FC<CompactDemoViewProps> = () => {
         <div>Loading demo...</div>
       </div>
     );
+  }
+
+  // Show post-meeting summary
+  if (currentState === 'PostMeeting') {
+    return <PostMeetingSummaryView />;
   }
 
   return (

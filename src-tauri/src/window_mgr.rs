@@ -267,6 +267,18 @@ pub fn open_sentiment_window(app: AppHandle) -> Result<(), String> {
 pub async fn transition_to_meeting_window(app: AppHandle) -> Result<(), String> {
     println!("Transitioning to in-meeting window");
 
+    // Update the app state to InMeeting to prevent further window monitoring events
+    if let Some(state) = app.try_state::<crate::states::ManagedAppState>() {
+        if let Ok(mut app_state) = state.try_lock() {
+            println!("🔄 Updating app state from {:?} to InMeeting", app_state.current_state);
+            if let Err(e) = app_state.transition_to(crate::states::DemoState::InMeeting) {
+                println!("⚠️ Failed to transition state to InMeeting: {}", e);
+            } else {
+                println!("✅ Successfully transitioned to InMeeting state");
+            }
+        }
+    }
+
     // Create the in-meeting window first (following exact pattern of open_compact_window)
     let meeting_window = tauri::WebviewWindowBuilder::new(
         &app,
@@ -326,5 +338,93 @@ pub async fn transition_to_meeting_window(app: AppHandle) -> Result<(), String> 
         println!("Compact window not found, in-meeting window created successfully");
     }
 
+    Ok(())
+}
+
+/// End meeting and transition to post-meeting state
+#[tauri::command]
+pub async fn end_meeting_transition(app: AppHandle) -> Result<(), String> {
+    println!("Ending meeting and transitioning to post-meeting state");
+
+    // Update demo state to PostMeeting
+    if let Err(e) = crate::states::transition_to_post_meeting(&app).await {
+        println!("Warning: Failed to update state: {}", e);
+    }
+
+    // Stop audio recording if active
+    println!("🛑 Stopping audio recording...");
+    if let Err(e) = crate::audio_capture::stop_audio_recording().await {
+        println!("⚠️ Failed to stop audio recording: {}", e);
+    } else {
+        println!("✅ Audio recording stopped");
+    }
+
+    // Create a new compact window for post-meeting state
+    let compact_window = tauri::WebviewWindowBuilder::new(
+        &app,
+        "compact-post-meeting",
+        tauri::WebviewUrl::App("/compact".into()),
+    )
+    .title("Demo - Post-Meeting")
+    .inner_size(450.0, 600.0)
+    .resizable(true)
+    .decorations(true)
+    .always_on_top(true)
+    .build()
+    .map_err(|e| format!("Failed to create compact window: {}", e))?;
+
+    // Focus the new compact window
+    std::thread::sleep(std::time::Duration::from_millis(100));
+    if let Err(e) = compact_window.set_focus() {
+        println!("Warning: Failed to focus compact window: {}", e);
+    }
+
+    if let Err(e) = compact_window.show() {
+        println!("Warning: Failed to show compact window: {}", e);
+    }
+
+    // Close all meeting-related windows
+    let webview_windows = app.webview_windows();
+    
+    // Close in-meeting window
+    if let Some(meeting_window) = webview_windows.get("in-meeting-compact") {
+        println!("Closing in-meeting window");
+        if let Err(e) = meeting_window.close() {
+            println!("Failed to close in-meeting window: {}", e);
+        }
+    }
+
+    // Close any sidecar windows
+    let sidecar_windows = vec!["transcript", "recommendation", "analytics", "sentiment"];
+    for window_label in sidecar_windows {
+        if let Some(window) = webview_windows.get(window_label) {
+            println!("Closing {} window", window_label);
+            if let Err(e) = window.close() {
+                println!("Failed to close {} window: {}", window_label, e);
+            }
+        }
+    }
+
+    println!("✅ Meeting ended successfully, transitioned to post-meeting state");
+    Ok(())
+}
+
+/// Resize compact window for expand/collapse functionality
+#[tauri::command]
+pub fn resize_compact_window(app: AppHandle, width: f64, height: f64) -> Result<(), String> {
+    println!("Resizing compact window to {}x{}", width, height);
+
+    let webview_windows = app.webview_windows();
+    
+    // Try to find the active compact window
+    let window = webview_windows.get("compact-post-meeting")
+        .or_else(|| webview_windows.get("compact"))
+        .ok_or_else(|| "No compact window found".to_string())?;
+
+    window
+        .set_size(tauri::Size::Physical(tauri::PhysicalSize { width: width as u32, height: height as u32 }))
+        .map_err(|e| format!("Failed to resize window: {}", e))?;
+
+    println!("✅ Window resized successfully");
     Ok(())
 }

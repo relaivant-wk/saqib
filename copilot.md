@@ -1,7 +1,41 @@
 # Copilot Instructions - Relaivant Demo Flow
 
 ## Project Overview
-This is a **DEMO-ONLY** implementation of the Relaivant meeting awareness system. We are building a simplified flow using dummy data to demonstrate the core meetin### **Quick Reference Commands**
+This is a **DEMO-ONLY** implementation of the Relaivant meeting awareness system. We are building a simplified flow using dummy data to demonstrate the core meeting detection and AI assistance features.
+
+**Target Platform: macOS** - All demo functionality designed and tested for macOS environment.
+
+## **🎯 CURRENT STATUS - CHECKPOINT: Pre-rwhisper Migration**
+
+### **Audio Transcription System Status (Oct 1, 2025)**
+- ✅ **BlackHole 2ch Setup**: System audio capture working via virtual driver + Multi-Output Device
+- ✅ **Dual Audio Streams**: CPAL capturing both microphone (44.1kHz) and system audio (48kHz) 
+- ✅ **Smart Speaker Separation**: Advanced echo detection using Pearson correlation + cross-correlation
+- ✅ **Real-time Processing**: 0.5-second chunk processing (matching sample app timing)
+- ✅ **Noise Filtering**: Dynamic RMS thresholds (0.005 mic, 0.001 system) with 3-second priority windows
+- ✅ **Word Confidence Tracking**: Custom `SpeakerWordTracker` with >0.5 confidence filtering
+- ✅ **Anti-echo Logic**: Multi-metric similarity detection (threshold: 0.4) prevents mic picking up speakers
+
+### **Current Implementation Details**
+- **Whisper Model**: ggml-small-q5_1.bin with whisper-rs crate
+- **Audio Processing**: 16kHz mono resampling, 1.5-second transcription windows
+- **State Management**: Thread-safe VecDeque chunking with Arc<Mutex> synchronization
+- **Duplicate Prevention**: Text similarity checks to avoid transcription spam
+
+### **Known Working Features**
+1. **System Audio Priority**: Mic mutes during system audio activity (3-second window)
+2. **Audio Similarity Detection**: Prevents microphone echo from speakers
+3. **Real-time Transcription**: Continuous 0.5s processing with immediate UI updates
+4. **Speaker A/B Labeling**: Accurate microphone vs system audio classification
+
+### **Backup Created**: `audio_capture_backup_pre_rwhisper.rs` - Complete working version before migration
+
+### **Next Phase**: Hybrid rwhisper Integration
+- **Goal**: Replace transcription processing with rwhisper streaming while keeping audio capture
+- **Benefits**: True streaming, built-in token confidence, cleaner API
+- **Preserve**: BlackHole setup, speaker separation logic, CPAL audio capture
+
+## **Quick Reference Commands**
 
 ### **Development Workflow (macOS)**
 ```bash
@@ -353,7 +387,7 @@ npm run tauri dev    # Start with Tauri backend
 ### **Key Demo Actions**
 1. `startMeetingPrep()` - Trigger pre-meeting view
 2. `detectZoomStart()` - macOS process detection for Zoom.app launch
-3. `startTranscription()` - Begin dual-channel audio (mic + system audio via CPAL virtual device)
+3. `startTranscription()` - Begin dual-channel audio (mic + system audio via ScreenCaptureKit)
 4. `generateAIResponse()` - Get Gemini recommendations
 5. `captureScreenshot()` - Auto-screenshot via macOS ScreenCaptureKit
 6. `showPostMeeting()` - Display review link

@@ -49,6 +49,15 @@ export const InMeetingView: React.FC<InMeetingViewProps> = () => {
     }
   };
 
+  const endMeeting = async () => {
+    try {
+      // Transition to post-meeting state and open compact window
+      await invoke('end_meeting_transition');
+    } catch (error) {
+      console.error('Failed to end meeting:', error);
+    }
+  };
+
   return (
     <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', padding: '16px' }}>
       <div style={{ maxWidth: '400px', margin: '0 auto' }}>
@@ -219,6 +228,35 @@ export const InMeetingView: React.FC<InMeetingViewProps> = () => {
             Click any tool above to open it in a new sidecar window
           </p>
         </div>
+
+        {/* End Meeting Button */}
+        <button 
+          onClick={endMeeting}
+          style={{ 
+            width: '100%',
+            marginTop: '20px',
+            background: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)', 
+            border: 'none', 
+            borderRadius: '8px', 
+            padding: '16px',
+            cursor: 'pointer',
+            boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+            transition: 'all 0.2s',
+            color: 'white',
+            fontSize: '16px',
+            fontWeight: '600'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = 'translateY(-2px)';
+            e.currentTarget.style.boxShadow = '0 6px 8px rgba(0, 0, 0, 0.15)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+          }}
+        >
+          🏁 End Meeting
+        </button>
       </div>
     </div>
   );

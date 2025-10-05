@@ -6,6 +6,8 @@ import { CompactDemoView } from './components/CompactDemoView';
 import { InMeetingView } from './components/InMeetingView';
 import { TranscriptView } from './components/TranscriptView';
 import { PlaceholderView } from './components/PlaceholderView';
+import { SentimentView } from './components/SentimentView';
+import { AnalyticsView } from './components/AnalyticsView';
 import { TauriService } from './services/tauriService';
 import { StateInfo, DemoState } from './types';
 
@@ -213,17 +215,9 @@ export const App: React.FC = () => {
           icon="🤖"
         />;
       case '/in-meeting/analytics':
-        return <PlaceholderView 
-          title="Meeting Analytics" 
-          description="Live meeting performance metrics and engagement analysis"
-          icon="📊"
-        />;
+        return <AnalyticsView />;
       case '/in-meeting/sentiment':
-        return <PlaceholderView 
-          title="Sentiment Analysis" 
-          description="Real-time sentiment tracking and emotional intelligence insights"
-          icon="😊"
-        />;
+        return <SentimentView />;
       default:
         return <InMeetingView />;
     }

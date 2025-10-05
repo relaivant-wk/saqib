@@ -60,6 +60,8 @@ pub fn run() {
             stop_window_monitoring,
             get_focused_window,
             transition_to_meeting_window,
+            end_meeting_transition,
+            resize_compact_window,
             start_audio_recording,
             stop_audio_recording,
             get_transcript,

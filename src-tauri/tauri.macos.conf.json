@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "macOS": {
+      "entitlements": "entitlements.plist",
+      "frameworks": ["AudioCapture.framework"],
+      "minimumSystemVersion": "10.13"
+    }
+  }
+}

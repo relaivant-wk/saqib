@@ -36,6 +36,7 @@ hound = "3.5"
 rwhisper = "0.4.1"
 kalosm = { version = "0.4", features = ["sound"] }
 futures-util = "0.3"
+libc = "0.2"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 core-graphics = "0.23"
